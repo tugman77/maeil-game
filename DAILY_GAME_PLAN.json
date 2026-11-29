@@ -1,5 +1,5 @@
 {
-  "version": 30,
+  "version": 31,
   "site": "https://tugman77.github.io/maeil-game/",
   "repository": "tugman77/maeil-game",
   "policy": {
@@ -131,15 +131,18 @@
       "commit": "bb46c37a022890c39d165bfee7fe7297576c4eeb",
       "url": "https://tugman77.github.io/maeil-game/word-search/",
       "deployment_run": 46161483364
-    }
-  ],
-  "backlog": [
+    },
     {
       "id": "nonogram",
       "name": "노노그램",
-      "status": "in_progress",
-      "note": "정답 유일성을 검사한다. 작은 판부터 시작하고 10×10은 휴대폰 확대·조작 방식을 별도로 검증한다."
-    },
+      "completed_on": "2026-11-29",
+      "status": "published",
+      "commit": "ae65f8b23df09bc0c2ae16ba8aa62a1dc3fe1401",
+      "url": "https://tugman77.github.io/maeil-game/nonogram/",
+      "deployment_run": 46259070495
+    }
+  ],
+  "backlog": [
     {
       "id": "spot-differences",
       "name": "틀린 그림 찾기",
@@ -495,15 +498,20 @@
     },
     {
       "game": "nonogram",
-      "status": "verified",
+      "status": "published",
       "requested_on": "2026-11-29",
       "trigger": "user_requested",
       "base_commit": "d78ab6773665927b0473d0f9f0b153a260ac5311",
       "note": "사용자 직접 제작 요청. 5×5·7×7·10×10, 유일 해답·논리 풀이 검증, 칠하기/빈칸 표시, 무르기·오답 확인·힌트·이어하기·오늘의 도전.",
-      "resume": "검증 소스를 GitHub에 반영하고 Pages 실행 및 공개 응답을 확인한다.",
+      "resume": "공개 완료. 다음 게임은 틀린 그림 찾기이며 사용자의 제작 지시를 기다린다.",
       "verified_on": "2026-11-29",
       "tests": "전용 14개 포함 전체 Node 361개 통과. 34개 원본·변형 272판 독립 유일해 검색과 논리 풀이 완성 확인. 공통·기존 게임·스도쿠 검사 통과.",
-      "verification_limit": "브라우저 호스트 사용 불가 및 네이티브 브라우저 연결 시간 초과. 실제 PC·모바일·10×10 확대 렌더링 및 오프라인 재접속 미검수."
+      "verification_limit": "브라우저 호스트 사용 불가 및 네이티브 브라우저 연결 시간 초과. 실제 PC·모바일·10×10 확대 렌더링 및 오프라인 재접속 미검수.",
+      "completed_on": "2026-11-29",
+      "commit": "ae65f8b23df09bc0c2ae16ba8aa62a1dc3fe1401",
+      "url": "https://tugman77.github.io/maeil-game/nonogram/",
+      "deployment_run": 46259070495,
+      "deployment_verification": "Pages 실행 success. 공개 게임·CSS·문제은행·로직·UI·도움말·목록·서비스워커·썸네일 9파일 HTTP 성공 및 검증 소스와 바이트 일치."
     }
   ],
   "queue_changes": [
