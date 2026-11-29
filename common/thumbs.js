@@ -22,6 +22,7 @@ const GameThumbs = (() => {
     'klondike': '9 4 142 113',
     'initial-quiz': '11 5 138 110',
     'proverb-quiz': '10 5 140 110',
+    'nonogram': '16 4 128 112',
     'word-search': '16 4 128 112',
     'janggi': '31 2 98 116',
     'go': '24 4 112 112',
@@ -256,7 +257,16 @@ const GameThumbs = (() => {
   }
 
 
-  const DRAW = { sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, janggi, go, gostop };
+  function nonogram() {
+    const rows=['01010','11111','11111','01110','00100'];
+    let body='<rect x="20" y="8" width="120" height="104" rx="12" fill="#d7e5dd"/>';
+    rows.forEach((row,r)=>[...row].forEach((v,c)=>{const x=49+c*15,y=31+r*15;body+=`<rect x="${x}" y="${y}" width="14" height="14" rx="1" fill="${v==='1'?'#27644a':'#fffdf8'}"/>`;}));
+    ['1 1','5','5','3','1'].forEach((v,r)=>{body+=`<text x="43" y="${42+r*15}" text-anchor="end" font-size="9" font-weight="700" fill="#244b36">${v}</text>`;});
+    ['2','4','4','4','2'].forEach((v,c)=>{body+=`<text x="${56+c*15}" y="23" text-anchor="middle" font-size="10" font-weight="700" fill="#244b36">${v}</text>`;});
+    return svg('nonogram',body);
+  }
+
+  const DRAW = { sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go, gostop };
 
   function render(game) {
     if (DRAW[game.id]) return DRAW[game.id]();

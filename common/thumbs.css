@@ -216,3 +216,6 @@
 
 .thumb-word-search{background:#daebe1}
 :root[data-theme="dark"] .thumb-word-search{background:#244334}
+
+.thumb-nonogram{background:#dbe8e1}
+:root[data-theme="dark"] .thumb-nonogram{background:#2d4135}
