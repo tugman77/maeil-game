@@ -147,4 +147,5 @@ reversi/js/ai-worker.js         리버시 AI 계산 전용 Worker(중단·오래
 - 공개 조건: Codex 완성 보고 + 연결(games.json·sw.js·guide·썸네일) + 전체 검사 재실행 통과 → push → Pages 배포 성공·주소 응답 확인 → `DAILY_GAME_PLAN.json` completed 기록.
 - 종료: 다섯 게임 공개·배포 확인 시 최종 보고 후 예약 자동 해제(plist → `.done`). 나머지 대기열·추가 후보는 on_hold — 자동 제작하지 않는다.
 - 이 기간 본 폴더에서 같은 게임을 손으로 만들면 실행기가 감지해 그날은 건너뛴다. 다른 게임 수정은 평소대로 해도 되지만 push 전에 rebase.
+- **화면 검수(2026-11-29)**: Codex 샌드박스 안에서는 Chrome이 실행되지 않는다(지금까지 "브라우저 호스트 미연결"의 원인). 예약 제작에서는 Codex가 `.auto/browser-check.mjs`(시작→플레이→힌트→되돌리기→이어하기→결과→오늘의 도전 조작 촬영)만 작성하고, 실행기가 샌드박스 밖에서 그것과 `~/My World/Media/.auto/tools/shot.mjs`(PC·휴대폰·어두운 화면·큰 글씨)를 시스템 Chrome으로 돌려 사진을 `codex exec -i`로 넘긴다 → Codex가 보고 고침(최대 2회). 가로 넘침·콘솔 오류·조작 실패가 남으면 공개하지 않는다. 손으로 시킬 때도 같은 도구를 쓸 수 있다: `node ~/My\ World/Media/.auto/tools/shot.mjs <작업폴더> <사진폴더> <게임id>/`
 - 시험 `node 컨트롤타워/게임예약제작.js --dry` · 상태 `~/Library/Logs/aios-game-auto.json` · 로그 `aios-game-auto.log`·`aios-game-codex-auto.log`
