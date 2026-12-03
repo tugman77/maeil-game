@@ -18,6 +18,5 @@
   {"id": "word-search", "short": "단어 찾기", "name": "한글 단어 찾기", "desc": "글자판에 숨은 단어를 두 번 눌러 찾기", "icon": "가", "path": "word-search/", "status": "ready", "daily": true, "dailyDesc": "같은 6×6 글자판 · 숨은 단어 6개 찾기", "tags": ["퍼즐", "낱말"], "added": "2026-11-29"},
   {"id": "janggi", "short": "장기", "name": "장기", "desc": "컴퓨터와 한 수 두는 한국 장기", "icon": "楚", "path": "janggi/", "status": "ready", "daily": true, "dailyDesc": "같은 한 수 외통수 · 초가 한 수로 마무리", "tags": ["퍼즐", "보드"], "added": "2026-11-24"},
   {"id": "go", "short": "바둑", "name": "바둑", "desc": "9줄 바둑에서 컴퓨터와 영역 넓히기", "icon": "⚫", "path": "go/", "status": "ready", "daily": true, "dailyDesc": "같은 한 수 문제 · 표시된 백돌을 잡으면 완료", "tags": ["퍼즐", "보드"], "added": "2026-11-25"},
-  {"id": "gostop", "short": "맞고", "name": "맞고", "desc": "같은 달의 화투를 모아 컴퓨터와 점수 한 판", "icon": "🎴", "path": "gostop/", "status": "ready", "daily": true, "dailyDesc": "같은 패·같은 선 · 한 판을 마치면 완료", "tags": ["카드", "보드"], "added": "2026-11-25"},
   {"id": "nonogram", "short": "노노그램", "name": "노노그램", "desc": "숫자 힌트로 숨은 그림 완성하기", "icon": "▦", "path": "nonogram/", "status": "ready", "daily": true, "dailyDesc": "모두 같은 5×5 그림 · 숫자대로 칠하면 완성", "tags": ["퍼즐"], "added": "2026-11-29"}
 ]

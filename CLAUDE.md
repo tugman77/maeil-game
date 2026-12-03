@@ -149,3 +149,7 @@ reversi/js/ai-worker.js         리버시 AI 계산 전용 Worker(중단·오래
 - 이 기간 본 폴더에서 같은 게임을 손으로 만들면 실행기가 감지해 그날은 건너뛴다. 다른 게임 수정은 평소대로 해도 되지만 push 전에 rebase.
 - **화면 검수(2026-11-29)**: Codex 샌드박스 안에서는 Chrome이 실행되지 않는다(지금까지 "브라우저 호스트 미연결"의 원인). 예약 제작에서는 Codex가 `.auto/browser-check.mjs`(시작→플레이→힌트→되돌리기→이어하기→결과→오늘의 도전 조작 촬영)만 작성하고, 실행기가 샌드박스 밖에서 그것과 `~/My World/Media/.auto/tools/shot.mjs`(PC·휴대폰·어두운 화면·큰 글씨)를 시스템 Chrome으로 돌려 사진을 `codex exec -i`로 넘긴다 → Codex가 보고 고침(최대 2회). 가로 넘침·콘솔 오류·조작 실패가 남으면 공개하지 않는다. 손으로 시킬 때도 같은 도구를 쓸 수 있다: `node ~/My\ World/Media/.auto/tools/shot.mjs <작업폴더> <사진폴더> <게임id>/`
 - 시험 `node 컨트롤타워/게임예약제작.js --dry` · 상태 `~/Library/Logs/aios-game-auto.json` · 로그 `aios-game-auto.log`·`aios-game-codex-auto.log`
+
+## 맞고 보관 (2026-12-03)
+- 대표님 지시로 맞고를 매일게임 목록·오늘의 도전·게임 안내·썸네일·오프라인 목록·소개 페이지에서 뺐다. 앱·설명·전용 검사·화면 검수 도구는 `_archive/gostop/`에 보관한다(밑줄 폴더라 Pages에 공개되지 않음).
+- 다시 연결할 때는 `_archive/gostop/README.md` 절차를 따른다(가장 간단한 길: 보관 커밋을 `git revert`).

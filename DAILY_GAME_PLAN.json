@@ -1,5 +1,5 @@
 {
-  "version": 32,
+  "version": 33,
   "site": "https://tugman77.github.io/maeil-game/",
   "repository": "tugman77/maeil-game",
   "policy": {
@@ -128,7 +128,10 @@
       "status": "published",
       "commit": "f3bb233926bca2bc0ce49ece94b0f925c5176e31",
       "url": "https://tugman77.github.io/maeil-game/gostop/",
-      "deployment_run": 45587243204
+      "deployment_run": 45587243204,
+      "availability": "archived",
+      "archived_on": "2026-12-03",
+      "archive_path": "_archive/gostop/"
     },
     {
       "id": "proverb-quiz",
@@ -579,6 +582,13 @@
       "archive_path": "_learning/hanja/",
       "next_daily_game": "word-search",
       "note": "매일게임 대기열 이후 별도 학습게임 영역에서 재개하고 한국어문회 3급까지 확장."
+    },
+    {
+      "game": "gostop",
+      "action": "removed_from_daily_games",
+      "archived_on": "2026-12-03",
+      "archive_path": "_archive/gostop/",
+      "note": "대표님 지시로 매일게임에서 제외. 소스·설명·검사는 보관본에 두고 필요할 때 _archive/gostop/README.md 절차로 다시 연결."
     }
   ]
 }

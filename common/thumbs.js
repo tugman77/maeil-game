@@ -1,8 +1,7 @@
 // 게임 썸네일: 이모지 대신 게임의 특징(숫자판·타일·카드·지뢰판·블록)을 코드로 그린 SVG.
-// 색은 hub.css의 .th-* 클래스가 정한다. 맞고는 실제 게임과 같은 공개 라이선스 SVG를 사용한다.
+// 색은 hub.css의 .th-* 클래스가 정한다.
 // 새 게임을 추가하면 160×120 좌표로 그리고 FRAMES에 그림 둘레 범위를 정한다. 없으면 이름 첫 글자로 대신한다.
 const GameThumbs = (() => {
-  const hwatuRoot = new URL('../gostop/cards/', document.currentScript.src).href;
   // 원래 160×120 그림에서 빈 여백만 줄인다. 테두리·회전 카드 둘레에 4단위 여유를 둔다.
   // 목록·오늘의 추천·시작 화면이 같은 범위를 써서 숨겨진 화면에서도 크기가 일정하다.
   const FRAMES = {
@@ -26,7 +25,6 @@ const GameThumbs = (() => {
     'word-search': '16 4 128 112',
     'janggi': '31 2 98 116',
     'go': '24 4 112 112',
-    'gostop': '8 6 144 108',
   };
   const svg = (id, body) => `<svg viewBox="${FRAMES[id] || '0 0 160 120'}" aria-hidden="true" focusable="false">${body}</svg>`;
 
@@ -249,12 +247,6 @@ const GameThumbs = (() => {
     for(const [x,y,white] of [[69,49,false],[80,49,true],[80,60,false],[91,49,false],[69,60,true],[91,60,true],[80,71,true]])b+=`<circle cx="${x}" cy="${y}" r="5.2" class="${white?'th-go-white':'th-go-black'}"/>`;
     return svg('go', b);
   }
-  function gostop() {
-    // 게임 목록과 시작 화면에서도 실제 한국식 화투 그림을 보여 준다.
-    return svg('gostop', '<rect x="12" y="10" width="136" height="100" rx="16" fill="#275a43"/>'+[
-      [17,24,'Hwatu_January_gwang.svg'],[59,16,'Hwatu_August_gwang.svg'],[101,26,'Hwatu_March_gwang.svg']
-    ].map(([x,y,file])=>`<image x="${x}" y="${y}" width="42" height="69" href="${hwatuRoot}${file}"/>`).join(''));
-  }
 
 
   function nonogram() {
@@ -266,7 +258,7 @@ const GameThumbs = (() => {
     return svg('nonogram',body);
   }
 
-  const DRAW = { sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go, gostop };
+  const DRAW = { sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go };
 
   function render(game) {
     if (DRAW[game.id]) return DRAW[game.id]();
