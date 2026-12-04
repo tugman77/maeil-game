@@ -142,12 +142,12 @@ reversi/js/ai-worker.js         리버시 AI 계산 전용 Worker(중단·오래
 - 노노그램 공개 확인: `ae65f8b23df09bc0c2ae16ba8aa62a1dc3fe1401`, Pages 실행 `46259070495` success. 핵심 9파일 HTTP 성공·소스 일치. https://tugman77.github.io/maeil-game/nonogram/ 다음 신규 게임은 틀린 그림 찾기. 사용자의 제작 지시가 있을 때만 시작한다.
 
 ## 예약 제작 — 마지막 신규 게임 5개 (2026-11-29 대표님 승인)
-- 맥미니 launchd `com.aios.maeil-game-auto` 매일 09:00(Asia/Seoul), 2026-12-15 시작. 실행기 `컨트롤타워/게임예약제작.js`(Claude 측 진행 관리), 코딩·수정·검사는 `codex exec`. 예약 전용 사본 `~/My World/Media/.auto/maeil-game`(가지 `auto/<id>`)에서 작업해 본 폴더의 다른 작업과 섞이지 않는다.
+- 맥미니 launchd `com.aios.maeil-game-auto` 매일 09:00(Asia/Seoul), 2026-12-15 시작. 실행기 `컨트롤타워/게임예약제작.js`(Claude 측 진행 관리), 코딩·수정·검사는 `codex exec`. 예약 전용 사본 `~/My World/00_운영/.auto/maeil-game`(가지 `auto/<id>`)에서 작업해 본 폴더의 다른 작업과 섞이지 않는다.
 - 순서·목표일: 틀린 그림 찾기 12/15 → 윷놀이 12/16 → 가로세로 낱말퍼즐 12/17 → 보석 3개 맞추기 12/18 → 버블 슈터 12/19. 하루 한 게임, 미완성·검사 실패는 공개하지 않고 다음 날 이어서(일정 순연·텔레그램 보고).
 - 공개 조건: Codex 완성 보고 + 연결(games.json·sw.js·guide·썸네일) + 전체 검사 재실행 통과 → push → Pages 배포 성공·주소 응답 확인 → `DAILY_GAME_PLAN.json` completed 기록.
 - 종료: 다섯 게임 공개·배포 확인 시 최종 보고 후 예약 자동 해제(plist → `.done`). 나머지 대기열·추가 후보는 on_hold — 자동 제작하지 않는다.
 - 이 기간 본 폴더에서 같은 게임을 손으로 만들면 실행기가 감지해 그날은 건너뛴다. 다른 게임 수정은 평소대로 해도 되지만 push 전에 rebase.
-- **화면 검수(2026-11-29)**: Codex 샌드박스 안에서는 Chrome이 실행되지 않는다(지금까지 "브라우저 호스트 미연결"의 원인). 예약 제작에서는 Codex가 `.auto/browser-check.mjs`(시작→플레이→힌트→되돌리기→이어하기→결과→오늘의 도전 조작 촬영)만 작성하고, 실행기가 샌드박스 밖에서 그것과 `~/My World/Media/.auto/tools/shot.mjs`(PC·휴대폰·어두운 화면·큰 글씨)를 시스템 Chrome으로 돌려 사진을 `codex exec -i`로 넘긴다 → Codex가 보고 고침(최대 2회). 가로 넘침·콘솔 오류·조작 실패가 남으면 공개하지 않는다. 손으로 시킬 때도 같은 도구를 쓸 수 있다: `node ~/My\ World/Media/.auto/tools/shot.mjs <작업폴더> <사진폴더> <게임id>/`
+- **화면 검수(2026-11-29)**: Codex 샌드박스 안에서는 Chrome이 실행되지 않는다(지금까지 "브라우저 호스트 미연결"의 원인). 예약 제작에서는 Codex가 `.auto/browser-check.mjs`(시작→플레이→힌트→되돌리기→이어하기→결과→오늘의 도전 조작 촬영)만 작성하고, 실행기가 샌드박스 밖에서 그것과 `~/My World/00_운영/.auto/tools/shot.mjs`(PC·휴대폰·어두운 화면·큰 글씨)를 시스템 Chrome으로 돌려 사진을 `codex exec -i`로 넘긴다 → Codex가 보고 고침(최대 2회). 가로 넘침·콘솔 오류·조작 실패가 남으면 공개하지 않는다. 손으로 시킬 때도 같은 도구를 쓸 수 있다: `node ~/My\ World/Media/.auto/tools/shot.mjs <작업폴더> <사진폴더> <게임id>/`
 - 시험 `node 컨트롤타워/게임예약제작.js --dry` · 상태 `~/Library/Logs/aios-game-auto.json` · 로그 `aios-game-auto.log`·`aios-game-codex-auto.log`
 
 ## 맞고 보관 (2026-12-03)
