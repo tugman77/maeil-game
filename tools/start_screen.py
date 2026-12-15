@@ -61,6 +61,7 @@ def block(gid, title, desc, stats=False):
   </main>'''
 
 GAMES = [
+  ('spot-differences', '틀린 그림 찾기', '두 그림에서 다른 곳을 찾아 눌러요. 시간 제한 없이 천천히 즐기세요.', True),
   ('2048', '2048', '같은 숫자를 밀어 합쳐 2048을 만들어 보세요.', False),
   ('memory', '카드 짝맞추기', '카드를 두 장씩 뒤집어 같은 그림을 찾는 기억력 게임이에요.', False),
   ('minesweeper', '지뢰찾기', '숫자는 주변 8칸의 지뢰 수예요. 지뢰 없는 칸을 모두 여세요.', False),
