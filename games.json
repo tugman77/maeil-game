@@ -19,5 +19,5 @@
   {"id": "janggi", "short": "장기", "name": "장기", "desc": "컴퓨터와 한 수 두는 한국 장기", "icon": "楚", "path": "janggi/", "status": "ready", "daily": true, "dailyDesc": "같은 한 수 외통수 · 초가 한 수로 마무리", "tags": ["퍼즐", "보드"], "added": "2026-11-24"},
   {"id": "go", "short": "바둑", "name": "바둑", "desc": "9줄 바둑에서 컴퓨터와 영역 넓히기", "icon": "⚫", "path": "go/", "status": "ready", "daily": true, "dailyDesc": "같은 한 수 문제 · 표시된 백돌을 잡으면 완료", "tags": ["퍼즐", "보드"], "added": "2026-11-25"},
   {"id": "nonogram", "short": "노노그램", "name": "노노그램", "desc": "숫자 힌트로 숨은 그림 완성하기", "icon": "▦", "path": "nonogram/", "status": "ready", "daily": true, "dailyDesc": "모두 같은 5×5 그림 · 숫자대로 칠하면 완성", "tags": ["퍼즐"], "added": "2026-11-29"},
-  {"id": "spot-differences", "short": "틀린 그림", "name": "틀린 그림 찾기", "desc": "두 풍경을 비교해 다른 곳 찾기", "icon": "◉", "path": "spot-differences/", "status": "ready", "daily": true, "dailyDesc": "같은 그림 · 다른 곳 5개 · 시간 제한 없이", "tags": ["퍼즐"], "added": "2026-12-15"}
+  {"id": "spot-differences", "short": "틀린 그림", "name": "틀린 그림 찾기", "desc": "두 풍경을 비교해 다른 곳 찾기", "icon": "◉", "path": "spot-differences/", "status": "ready", "daily": true, "dailyDesc": "같은 그림 · 다른 곳 5개 · 시간 제한 없이", "tags": ["퍼즐"], "added": "2026-12-16"}
 ]
