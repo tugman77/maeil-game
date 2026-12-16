@@ -559,6 +559,17 @@
       "verified_on": "2026-12-15",
       "tests": "node --test tests/*.test.js 전체 328개(전용 13개) 통과. common, games, 스도쿠 game/generator/storage 별도 5종 모두 통과. 1,095판 SVG 변화와 정답 영역 일치, 365일 재현, 힌트/되돌리기/이어하기/출석/기록 검사. node --check .auto/browser-check.mjs 통과.",
       "verification_limit": "지시에 따라 Chrome을 실행하지 않음. .auto/browser-check.mjs 작성과 문법 검사만 완료. 실제 PC, 휴대폰, 큰 글씨, 어두운 화면의 조작과 렌더링은 실행기 외부 실행 및 사진 전달 후 검수 필요. .git/index.lock 쓰기 차단으로 git add 실패, 권한 확대 요청도 approval request failed로 거절되어 커밋 미완료. 변경 파일 보존. 배포 미실시."
+    },
+    {
+      "game": "spot-differences",
+      "requested_on": "2026-12-16",
+      "trigger": "scheduled_auto",
+      "base_commit": "6f23098f7ca51897c6311280fe23b83dbabb6159",
+      "status": "verified",
+      "verified_on": "2026-12-16",
+      "tests": "node --test tests/*.test.js: 328개 모두 통과(틀린 그림 찾기 전용 13개 포함). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 모두 통과. 스도쿠 난이도별 100판·오늘의 문제 100일, SVG 정답 영역 1,095판·오늘의 도전 365일 재현 확인. node --check .auto/browser-check.mjs 및 git diff --check 통과.",
+      "verification_limit": "verified는 코드·자동 검사 통과 단계다. 지시에 따라 Chrome을 실행하지 않았으며 실제 PC·360px 휴대폰·어두운 화면·큰 글씨 사진과 외부 조작 결과는 아직 전달받지 못했다. 실행기가 browser-check.mjs와 shot.mjs를 실행해 사진·JSON을 전달한 다음 화면 검수해야 한다. 화면 검수 전 result.json은 incomplete. Claude 검수 및 배포 확인 대기. .git/index.lock 쓰기 차단으로 git add 실패. 권한 확대 요청도 approval request failed로 거절되어 이번 변경 커밋 미완료. 파일은 작업 폴더에 보존했다.",
+      "note": "전날 미완성 구현을 보존한 중간 커밋 a818e84에서 이어서 전체 검사를 재실행했다. 원본 SVG 3종·3/5/7곳·시간 제한 없음·확대·힌트·되돌리기·이어하기·기록·오늘의 도전과 공통 연결 유지. 외부 촬영 스크립트에 오답·중복 무변경, 정확한 되돌리기, PC 키보드 선택 검사와 실패 사진·실패 단계·제한 시간을 보강했다. 새로 제작한 다른 게임과 기존 게임 수정 없음. completed 추가와 push 없음."
     }
   ],
   "queue_changes": [
