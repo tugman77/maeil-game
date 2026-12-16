@@ -12,7 +12,7 @@
 ## 구조
 ```
 index.html · hub.js · hub.css   게임 선택 화면 (games.json을 읽어 카드 생성)
-games.json                      게임 목록(이 순서로 고정 표시). status "ready"면 공개, "soon"이면 '곧 나와요'.
+games.json                      게임 목록(이 순서로 고정 표시, **쉬운 게임부터** — 대표님 12-16. 새 게임은 맨 끝이 아니라 난이도에 맞는 자리에). status "ready"면 공개, "soon"이면 '곧 나와요'.
                                 tags(퍼즐·액션, 여럿 가능)·added(출시일, 사이트 연 날 이후 게임은 2주간 NEW)
 common/core.js                  공통: 시드 난수·한국 날짜·설정·매일 도전/연속 출석·요약·공유·오프라인 등록 (전역 MaeilGame)
 common/base.css                 공통 색상 토큰(밝고 차분한 게임 라운지: 회백색+짙은 초록)·버튼·안내 메시지. sudoku/style.css도 같은 값

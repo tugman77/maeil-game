@@ -74,6 +74,7 @@
 
 /* ---------- 게임 카드 ---------- */
 .section-title { font-size: 1.05em; margin: 6px 0 -4px; color: var(--muted); font-weight: 700; }
+.section-title small { margin-left: 6px; font-size: .9em; font-weight: 400; }
 
 .game-grid {
   list-style: none;
