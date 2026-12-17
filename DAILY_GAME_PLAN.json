@@ -588,6 +588,14 @@
       "commit": "ae80755b833c351bbee370cf850318fabf66ce09",
       "url": "https://tugman77.github.io/maeil-game/spot-differences/",
       "deployment_run": 49802012351
+    },
+    {
+      "game": "yut",
+      "status": "in_progress",
+      "requested_on": "2026-12-17",
+      "trigger": "scheduled_auto",
+      "base_commit": "442faaf9f4eb00e9a2a8da70edfde8aa67dfd15f",
+      "note": "예약 제작(com.aios.maeil-game-auto) 시작. 다섯 게임 미션 2/5."
     }
   ],
   "queue_changes": [
