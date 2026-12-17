@@ -5,6 +5,7 @@ const GameThumbs = (() => {
   // 원래 160×120 그림에서 빈 여백만 줄인다. 테두리·회전 카드 둘레에 4단위 여유를 둔다.
   // 목록·오늘의 추천·시작 화면이 같은 범위를 써서 숨겨진 화면에서도 크기가 일정하다.
   const FRAMES = {
+    'yut': '8 4 144 112',
     'spot-differences': '4 10 152 100',
     'sudoku': '31 11 98 98',
     '2048': '30 8 100 100',
@@ -264,7 +265,15 @@ const GameThumbs = (() => {
     return svg('spot-differences', garden(8,false)+garden(84,true));
   }
 
-  const DRAW = { 'spot-differences': spotDifferences, sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go };
+  function yut() {
+    let body='<rect x="12" y="8" width="104" height="104" rx="12" fill="#f5e7cd" stroke="#8a7048" stroke-width="2"/><path d="M25 21H103V99H25Z M25 21 103 99 M103 21 25 99" fill="none" stroke="#8a7048" stroke-width="2"/>';
+    for(const [x,y] of [[25,21],[64,21],[103,21],[25,60],[64,60],[103,60],[25,99],[64,99],[103,99]]) body+=`<circle cx="${x}" cy="${y}" r="5" fill="#fffaf0" stroke="#8a7048"/>`;
+    body+='<circle cx="64" cy="60" r="11" fill="#1c6148" stroke="white" stroke-width="2"/><path d="m103 9 12 12-12 12-12-12Z" fill="#9d442a" stroke="white" stroke-width="2"/>';
+    for(let i=0;i<4;i++) body+=`<rect x="${120+i*7}" y="${29+i*7}" width="7" height="49" rx="3.5" transform="rotate(10 ${120+i*7} 50)" fill="${i%2?'#986d37':'#f7dfaf'}" stroke="#6b4825"/>`;
+    return svg('yut',body);
+  }
+
+  const DRAW = { yut, 'spot-differences': spotDifferences, sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go };
 
   function render(game) {
     if (DRAW[game.id]) return DRAW[game.id]();

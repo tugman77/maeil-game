@@ -57,6 +57,7 @@ reversi/js/ai-worker.js         리버시 AI 계산 전용 Worker(중단·오래
 컨트롤타워 `게임점검.js`가 매일 사이트·sw.js 파일·스도쿠 생성기(배포본=로컬)를 점검한다 — sw.js FILES에 없는 파일을 넣거나 생성기를 고치면 걸린다.
 
 ## 진행
+- 윷놀이 예약 제작(2026-12-17, Codex): 2말부터 컴퓨터 대전·29밭·윷/모·잡기·업기·갈림길·힌트·응수/난수 되돌리기·이어하기·기록·오늘의 도전과 공통 연결 완료. 전용 21개 포함 전체 Node 349개 및 공통/기존 게임/스도쿠 별도 5종 통과, 외부 화면 검수 16단계 스크립트 작성·문법 검사 통과. 오늘 run verified, result complete·촬영 대기. Chrome 실행·completed 추가·커밋·push 없음, 실행기 촬영 후 화면/Claude 검수·배포 확인 예정.
 - 틀린 그림 찾기 공개(2026-12-16): 샌드박스 밖 Chrome 조작 검사 19단계·정적 4화면 통과, Claude 화면 검수 통과. 이틀 미완성 원인은 Codex가 사진을 기다리고 실행기는 완성 보고를 기다리던 구조 — 예약 실행기에서 수정.
 - 틀린 그림 찾기 이어서 검사(2026-12-16, Codex): 중간 커밋 a818e84의 구현 유지, 전용 13개 포함 전체 Node 328개·공통/기존 게임/스도쿠 별도 5종 통과. 외부 browser-check에 오답·중복·정확한 되돌리기·PC 키보드 검사와 실패 사진·단계·제한 시간 보강, 문법 검사 통과. 오늘 scheduled_auto run은 자동 검사 기준 verified, 실제 사진 미전달로 result는 incomplete이며 실행기 촬영 후 화면 검수·Claude 검수 대기. .git/index.lock 쓰기 제한 및 권한 요청 거절(approval request failed)로 오늘 변경 커밋 미완료, 파일 보존. completed 추가·push 없음.
 - 틀린 그림 찾기 예약 제작(2026-12-15, Codex): 직접 그린 SVG 풍경 3종과 3/5/7곳, 시간 제한 없음, 동시 구역 확대, 힌트, 되돌리기, 이어하기, 기록, 오늘의 도전과 공통 연결 구현. 전용 13개 포함 전체 Node 328개 및 공통/기존 게임/스도쿠 별도 검사 통과. `.auto/browser-check.mjs` 작성과 문법 검사 통과, Chrome 실행 없음. 실제 PC/휴대폰 사진 전달 후 화면 검수, Claude 검수, 배포 확인 대기이며 결과는 incomplete. .git/index.lock 쓰기 제한과 권한 요청 거절(approval request failed)로 커밋 미완료, 변경 파일 보존. completed 추가와 push 없음.

@@ -591,11 +591,14 @@
     },
     {
       "game": "yut",
-      "status": "in_progress",
+      "status": "verified",
       "requested_on": "2026-12-17",
       "trigger": "scheduled_auto",
       "base_commit": "442faaf9f4eb00e9a2a8da70edfde8aa67dfd15f",
-      "note": "예약 제작(com.aios.maeil-game-auto) 시작. 다섯 게임 미션 2/5."
+      "verified_on": "2026-12-17",
+      "tests": "node --test tests/*.test.js 전체 349개 모두 통과(윷놀이 전용 21개 포함). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 5종 모두 통과. 윷 면 16조합·29밭 독립 경로표·360개 대전 종료와 말 수 보존·365일 도전 난수 재현·DOM 조작/컴퓨터 중단/되돌리기/이어하기/승패별 출석/단일 기록 검증. node --check .auto/browser-check.mjs 및 게임/썸네일 JS 문법, git diff --check 통과.",
+      "verification_limit": "지시에 따라 Chrome은 실행하지 않음. .auto/browser-check.mjs 16단계 조작·촬영 스크립트 작성과 문법 확인 완료, 실제 PC·360px 휴대폰·어두운 화면·큰 글씨 화면은 촬영 대기. 외부 촬영 후 화면과 Claude 검수·배포 확인 예정. verified는 기능과 자동 검사 통과 단계이며 배포 완료가 아님.",
+      "note": "오늘 대상 윷놀이만 새로 구현. 쉬움/보통 각 2말·어려움 각 4말 컴퓨터 대전, 29밭·윷/모 추가 던지기·결과 순서 선택·잡기·자동 업기·모서리/중앙 갈림길·힌트·응수 및 난수 되돌리기·이어하기·기록·공유·오늘의 도전 구현. 도전은 한국 날짜별 고정 난수와 결정적 AI, 승패와 관계없이 종료하면 완료. 직접 그린 SVG/CSS·44px 이상 조작 버튼과 공통 시작/설정/썸네일/도움말/소개/sw 연결, 목록과 가이드 생성기는 쉬운 게임 위쪽에 배치. 기존 게임·스도쿠 생성기·공통 시드 함수·기록 형식 보존. result complete는 사용자 지정 자동 검사 기준 충족이며 실제 촬영 대기. completed 추가·커밋·push 없음."
     }
   ],
   "queue_changes": [

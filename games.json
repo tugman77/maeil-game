@@ -1,6 +1,7 @@
 [
   {"id": "memory", "short": "카드", "name": "카드 짝맞추기", "desc": "뒤집힌 카드를 기억해 짝 찾기", "icon": "🃏", "path": "memory/", "status": "ready", "daily": true, "dailyDesc": "모두 같은 카드 배치 (8쌍)", "tags": ["퍼즐"], "added": "2026-11-22"},
   {"id": "spot-differences", "short": "틀린 그림", "name": "틀린 그림 찾기", "desc": "두 풍경을 비교해 다른 곳 찾기", "icon": "◉", "path": "spot-differences/", "status": "ready", "daily": true, "dailyDesc": "같은 그림 · 다른 곳 5개 · 시간 제한 없이", "tags": ["퍼즐"], "added": "2026-12-16"},
+  {"id": "yut", "short": "윷놀이", "name": "윷놀이", "desc": "윷을 던져 컴퓨터보다 먼저 말 보내기", "icon": "윷", "path": "yut/", "status": "ready", "daily": true, "dailyDesc": "같은 윷 순서 · 승패와 관계없이 한 판 끝내기", "tags": ["보드"], "added": "2026-12-17"},
   {"id": "proverb-quiz", "short": "속담 완성", "name": "속담 완성", "desc": "보기에서 말을 골라 속담 완성하기", "icon": "?", "path": "proverb-quiz/", "status": "ready", "daily": true, "dailyDesc": "같은 속담 5문제 · 빈칸을 완성해 보세요", "tags": ["퍼즐", "낱말"], "added": "2026-11-27"},
   {"id": "initial-quiz", "short": "초성 퀴즈", "name": "초성 퀴즈", "desc": "초성과 뜻을 보고 생활 낱말 맞히기", "icon": "ㄱ", "path": "initial-quiz/", "status": "ready", "daily": true, "dailyDesc": "같은 세 글자 5문제 · 힌트와 함께 끝까지 풀기", "tags": ["퍼즐", "낱말"], "added": "2026-11-24"},
   {"id": "word-search", "short": "단어 찾기", "name": "한글 단어 찾기", "desc": "글자판에 숨은 단어를 두 번 눌러 찾기", "icon": "가", "path": "word-search/", "status": "ready", "daily": true, "dailyDesc": "같은 6×6 글자판 · 숨은 단어 6개 찾기", "tags": ["퍼즐", "낱말"], "added": "2026-11-29"},

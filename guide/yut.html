@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="컴퓨터와 즐기는 윷놀이의 도개걸윷모, 잡기·업기·갈림길, 되돌리기·이어하기와 오늘의 도전을 안내합니다.">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta property="og:title" content="윷놀이 하는 법과 요령 — 매일게임">
+  <meta property="og:description" content="컴퓨터와 즐기는 윷놀이의 도개걸윷모, 잡기·업기·갈림길, 되돌리기·이어하기와 오늘의 도전을 안내합니다.">
+  <meta property="og:type" content="article">
+  <title>윷놀이 하는 법과 요령 — 매일게임</title>
+  <link rel="stylesheet" href="../common/base.css">
+  <link rel="stylesheet" href="guide.css">
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('maeil-game.settings.v1') || '{}');
+      var dark = typeof s.dark === 'boolean' ? s.dark : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      if (s.largeText) document.documentElement.classList.add('large-text');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <article class="article">
+    <p class="crumbs"><a href="../">매일게임</a> › <a href="./">게임 방법·요령</a></p>
+
+    <h1>윷놀이 하는 법과 요령</h1>
+    <p class="lead">윷 네 가락을 던져 나온 수만큼 말을 보내는 전통 보드게임입니다. 컴퓨터보다 먼저 내 말을 모두 도착시키세요. 시간 제한은 없습니다.</p>
+    <a class="play-cta" href="../yut/">윷놀이 시작하기</a>
+    <h2>짧은 대전부터 시작해요</h2>
+    <p>쉬움과 보통은 각 2말, 어려움은 각 4말입니다. 내가 먼저 시작합니다. 쉬움의 컴퓨터는 전진을 우선하고, 보통과 어려움은 잡기·업기·지름길도 살핍니다. 두 편은 같은 확률로 윷을 던집니다. 각 가락의 두 면은 각각 50%이며, 빽도와 낙은 사용하지 않습니다.</p>
+    <h2>도·개·걸·윷·모</h2>
+    <table><tr><th>평평한 면(점)이 보이는 수</th><th>결과</th><th>이동</th></tr><tr><td>1개</td><td>도</td><td>1칸</td></tr><tr><td>2개</td><td>개</td><td>2칸</td></tr><tr><td>3개</td><td>걸</td><td>3칸</td></tr><tr><td>4개</td><td>윷</td><td>4칸 + 한 번 더</td></tr><tr><td>0개</td><td>모</td><td>5칸 + 한 번 더</td></tr></table>
+    <p>윷·모가 연달아 나오면 계속 던집니다. 추가 던지기를 모두 마친 뒤 모아 둔 결과를 원하는 순서로 씁니다. 결과 하나는 한 말(또는 업은 묶음)에 모두 쓰며 나눌 수 없습니다. 모든 결과를 쓰면 상대 차례입니다.</p>
+    <h2>잡기와 업기</h2>
+    <p>상대 말이 있는 밭에 정확히 멈추면 그 밭의 상대 말을 모두 대기로 돌려보내고 한 번 더 던집니다. 지나가기만 하면 잡지 않습니다. 이 게임에서는 사용한 결과가 윷·모여도 잡을 때 추가 던지기 한 번을 얻습니다. 남은 결과는 유지됩니다.</p>
+    <p>내 말이 있는 밭에 멈추면 자동으로 업습니다. 업은 말은 대표 번호 버튼 하나로 함께 움직이며 분리하지 않습니다. 잡힐 때도 모두 잡히고 도착할 때도 함께 도착합니다. 대기 중인 말들은 따로 출발합니다.</p>
+    <h2>갈림길과 도착</h2>
+    <p>오른쪽 아래에서 출발해 오른쪽 위(5번), 왼쪽 위(10번), 왼쪽 아래(15번)를 돌아옵니다. 5번·10번에 정확히 멈춘 말은 다음 이동 때 바깥길과 지름길 중에서 고릅니다. 중앙에 멈추면 다음 이동 때 도착 쪽 또는 왼쪽 아래를 선택합니다. 모서리나 중앙을 지나칠 때는 가던 길을 그대로 따릅니다.</p>
+    <p>출발 밭에 돌아온 것만으로는 완주가 아닙니다. 그 밭에서 한 칸 더 나가야 도착하며 남은 수가 더 커도 도착할 수 있습니다. 내 말이 모두 도착하면 즉시 승리합니다.</p>
+    <h2>누르기만 하면 돼요</h2>
+    <p>윷 던지기 → 쓸 결과 → 내 말 → 갈림길(있을 때) → 선택한 말 이동 순서입니다. 기본 선택이 있어 이동 버튼만 눌러도 진행할 수 있습니다. 판은 위치를 보는 그림이며 판 위의 작은 밭을 누르거나 말을 끌지 않아도 됩니다. ● 초록 원은 나, ◆ 주황 마름모는 컴퓨터입니다. ×2는 두 말을 업었다는 뜻입니다.</p>
+    <p>힌트는 추천 결과·말·길을 골라 주며 이동 버튼으로 확정해야 움직입니다. 되돌리기는 최근 100조작 안에서 내 직전 던지기 또는 이동 전으로 돌아갑니다. 그 뒤 컴퓨터 응수와 난수 순서도 복원하므로 다시 던지면 같은 결과입니다. 힌트 사용 횟수는 유지됩니다. 완료 화면에서는 되돌릴 수 없습니다.</p>
+    <h2>오늘의 도전·기록·이어하기</h2>
+    <p>한국 날짜별로 같은 두 말 대전과 윷 난수 순서로 시작합니다. 컴퓨터 판단도 고정되어 같은 선택이면 같은 진행입니다. 잡기와 추가 던지기 때문에 선택이 달라지면 이후 어느 편이 어떤 결과를 받는지도 달라질 수 있습니다. 승패와 관계없이 끝까지 하면 그 날짜 도전 완료·출석입니다. 날짜가 지난 저장 판은 원래 날짜로 기록됩니다.</p>
+    <p>일반 대전·오늘의 도전 기록은 따로 저장됩니다. 판 수·승수와 승리한 판의 최소 조작(던지기+이동) 수를 봅니다. 되돌린 조작은 복원되므로 순위 경쟁용 기록은 아닙니다. 힌트를 써도 완료할 수 있습니다.</p>
+    <p>진행과 윷 순서가 기기에 자동 저장됩니다. 새로고침 후 이어하기로 계속하세요. 컴퓨터 차례에 나가도 안전하게 이어집니다. 새 게임을 시작하면 하던 판은 바뀝니다. 큰 글씨·어두운 화면·소리는 게임 중에도 바꿀 수 있습니다. Tab과 Enter 또는 Space로 버튼을 쓰고 Escape로 잠깐 쉴 수 있습니다. 브라우저 데이터를 지우면 기록도 지워집니다.</p>
+    <h2>한 수 요령</h2><p>잡을 수 있는 밭을 먼저 살피고, 지름길 모서리에 정확히 멈추는 수를 생각해 보세요. 업으면 빨리 도착할 수 있지만 한 번에 모두 잡힐 수도 있습니다.</p>
+    <a class="play-cta" href="../yut/">컴퓨터와 한 판 하기</a>
+
+    <nav class="more-guides" aria-label="다른 게임 설명">
+      <h2>다른 게임 방법</h2>
+      <ul class="guide-list">
+        <li><a href="memory.html"><strong>카드 짝맞추기</strong><span>뒤집힌 카드의 위치를 기억해 짝 찾기</span></a></li>
+        <li><a href="spot-differences.html"><strong>틀린 그림 찾기</strong><span>두 풍경에서 다른 곳 찾기 · 시간 제한 없이 확대와 힌트</span></a></li>
+        <li><a href="proverb-quiz.html"><strong>속담 완성</strong><span>보기에서 말을 골라 친숙한 속담 완성하기</span></a></li>
+        <li><a href="initial-quiz.html"><strong>초성 퀴즈</strong><span>초성과 뜻을 보고 글자 버튼으로 생활 낱말 맞히기</span></a></li>
+        <li><a href="word-search.html"><strong>한글 단어 찾기</strong><span>글자판에 숨은 단어를 첫 글자와 끝 글자로 찾기</span></a></li>
+        <li><a href="runner.html"><strong>점프 러너</strong><span>화면을 눌러 장애물을 뛰어넘으며 멀리 달리기</span></a></li>
+        <li><a href="bricks.html"><strong>벽돌깨기</strong><span>받침대로 공을 튕겨 벽돌을 모두 깨기</span></a></li>
+        <li><a href="snake.html"><strong>스네이크</strong><span>먹이를 먹으며 길어지는 뱀을 움직이는 꼬리물기</span></a></li>
+        <li><a href="sichuan.html"><strong>사천성</strong><span>같은 그림을 두 번 이하로 꺾어 연결하는 패 퍼즐</span></a></li>
+        <li><a href="blocks.html"><strong>블록 쌓기</strong><span>떨어지는 블록으로 가로줄을 채워 없애기</span></a></li>
+        <li><a href="2048.html"><strong>2048</strong><span>같은 숫자를 밀어 합쳐 2048 만들기</span></a></li>
+        <li><a href="number-baseball.html"><strong>숫자야구</strong><span>스트라이크·볼로 숨은 숫자를 맞히는 추리 퍼즐</span></a></li>
+        <li><a href="omok.html"><strong>오목</strong><span>컴퓨터와 번갈아 돌을 놓아 다섯 알 먼저 잇기</span></a></li>
+        <li><a href="reversi.html"><strong>리버시</strong><span>컴퓨터와 돌을 뒤집어 더 많이 남기는 전략 게임</span></a></li>
+        <li><a href="klondike.html"><strong>클론다이크 솔리테어</strong><span>한 장씩 뽑아 같은 무늬를 A부터 K까지 정리하기</span></a></li>
+        <li><a href="minesweeper.html"><strong>지뢰찾기</strong><span>숫자 힌트로 지뢰를 피해 모든 칸 열기</span></a></li>
+        <li><a href="sudoku.html"><strong>스도쿠</strong><span>1~9 숫자를 겹치지 않게 채우는 숫자 퍼즐</span></a></li>
+        <li><a href="nonogram.html"><strong>노노그램</strong><span>숫자 힌트로 칸을 칠해 숨은 그림 완성하기</span></a></li>
+        <li><a href="freecell.html"><strong>프리셀</strong><span>프리셀과 빈 줄을 활용해 52장을 정리하는 카드 게임</span></a></li>
+        <li><a href="janggi.html"><strong>장기</strong><span>컴퓨터 대전과 매일 같은 한 수 외통수 풀이</span></a></li>
+        <li><a href="go.html"><strong>바둑</strong><span>9줄 컴퓨터 대전과 매일 한 수 돌 잡기</span></a></li>
+      </ul>
+    </nav>
+    <footer class="site-footer">
+      <p><a href="../">매일게임</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a> · 기록은 이 기기의 브라우저에만 저장돼요</p>
+    </footer>
+  </article>
+</body>
+</html>

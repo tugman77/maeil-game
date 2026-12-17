@@ -220,3 +220,6 @@
 
 .thumb-spot-differences { background:#e7e6cf; --tint:#e7e6cf; }
 :root[data-theme="dark"] .thumb-spot-differences { background:#35473c; --tint:#35473c; }
+
+.thumb-yut { background:#eaddbf; --tint:#eaddbf; }
+:root[data-theme="dark"] .thumb-yut { background:#403a2c; --tint:#403a2c; }
