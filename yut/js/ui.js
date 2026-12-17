@@ -51,7 +51,7 @@
         art+=`<text x="${x}" y="${y+4}" class="board-piece-text">${group[0]}${group.length>1?'×'+group.length:''}</text>`;
       }
     }
-    art+='<text x="240" y="296" class="board-number">출발 → 한 바퀴 → 도착</text></svg>';
+    art+='<text x="150" y="294" class="board-guide">출발 → 한 바퀴 → 도착</text></svg>';
     $('board').innerHTML=art;
   }
   function selectPiece(piece,q=selected?.q??0,route) {
