@@ -599,6 +599,17 @@
       "tests": "node --test tests/*.test.js 전체 349개 모두 통과(윷놀이 전용 21개 포함). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 5종 모두 통과. 윷 면 16조합·29밭 독립 경로표·360개 대전 종료와 말 수 보존·365일 도전 난수 재현·DOM 조작/컴퓨터 중단/되돌리기/이어하기/승패별 출석/단일 기록 검증. node --check .auto/browser-check.mjs 및 게임/썸네일 JS 문법, git diff --check 통과.",
       "verification_limit": "지시에 따라 Chrome은 실행하지 않음. .auto/browser-check.mjs 16단계 조작·촬영 스크립트 작성과 문법 확인 완료, 실제 PC·360px 휴대폰·어두운 화면·큰 글씨 화면은 촬영 대기. 외부 촬영 후 화면과 Claude 검수·배포 확인 예정. verified는 기능과 자동 검사 통과 단계이며 배포 완료가 아님.",
       "note": "오늘 대상 윷놀이만 새로 구현. 쉬움/보통 각 2말·어려움 각 4말 컴퓨터 대전, 29밭·윷/모 추가 던지기·결과 순서 선택·잡기·자동 업기·모서리/중앙 갈림길·힌트·응수 및 난수 되돌리기·이어하기·기록·공유·오늘의 도전 구현. 도전은 한국 날짜별 고정 난수와 결정적 AI, 승패와 관계없이 종료하면 완료. 직접 그린 SVG/CSS·44px 이상 조작 버튼과 공통 시작/설정/썸네일/도움말/소개/sw 연결, 목록과 가이드 생성기는 쉬운 게임 위쪽에 배치. 기존 게임·스도쿠 생성기·공통 시드 함수·기록 형식 보존. result complete는 사용자 지정 자동 검사 기준 충족이며 실제 촬영 대기. completed 추가·커밋·push 없음."
+    },
+    {
+      "game": "yut",
+      "status": "verified",
+      "requested_on": "2026-12-18",
+      "trigger": "scheduled_auto",
+      "base_commit": "ea9b43ac41c56dc0b9395c7a84143693126e185f",
+      "note": "전날 구현과 화면 검수 보완(44px 기록 버튼, 판 글씨 확대, 도움말 대비, 휴대폰 효과음 버튼 배치)을 그대로 이어서 확인했다. 컴퓨터 대전·윷/모·잡기·업기·갈림길·힌트·되돌리기·이어하기·기록·오늘의 도전과 공통 연결을 보존했다. .auto/browser-check.mjs는 쉬기/재개, 실제 큰 글씨 시작/어두운 시작/플레이를 각각 분리한 총 20단계로 정리해 모든 사진과 결과 단계를 일치시켰다. 게임 목록 및 도움말 생성기의 쉬운 게임 위쪽 배치 유지. 기존 게임·기록 형식·스도쿠 생성기·공통 시드 난수 변경 없음. completed 추가·커밋·push 없음.",
+      "verified_on": "2026-12-18",
+      "tests": "node --test tests/*.test.js 전체 349개 모두 통과(윷놀이 전용 21개 포함). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 필수 5종 모두 통과. 윷 면 16조합·29밭 독립 경로표·360판 종료/말 보존·365일 오늘의 도전 난수 재현·힌트/응수 및 난수 되돌리기/이어하기/승패별 출석/단일 기록 검사. node --check .auto/browser-check.mjs 및 git diff --check 통과.",
+      "verification_limit": "Chrome 실행 없이 외부 촬영 스크립트 문법만 확인했다. 전날 화면 보완 후 PC·360px 휴대폰·실제 큰 글씨·어두운 화면의 재촬영은 대기 중이다. 실행기의 외부 촬영, 화면 및 Claude 검수, push·배포 확인이 후속 단계다. verified와 result complete는 사용자 지정 기능·자동 검사·스크립트 준비 기준이며 배포 완료를 뜻하지 않는다."
     }
   ],
   "queue_changes": [
