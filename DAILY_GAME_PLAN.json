@@ -596,6 +596,14 @@
       "trigger": "scheduled_auto",
       "base_commit": "442faaf9f4eb00e9a2a8da70edfde8aa67dfd15f",
       "note": "예약 제작(com.aios.maeil-game-auto) 시작. 다섯 게임 미션 2/5."
+    },
+    {
+      "game": "yut",
+      "status": "in_progress",
+      "requested_on": "2026-12-18",
+      "trigger": "scheduled_auto",
+      "base_commit": "ea9b43ac41c56dc0b9395c7a84143693126e185f",
+      "note": "예약 제작(com.aios.maeil-game-auto) 이어서. 다섯 게임 미션 2/5."
     }
   ],
   "queue_changes": [
