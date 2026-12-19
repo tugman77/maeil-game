@@ -223,3 +223,7 @@
 
 .thumb-yut { background:#eaddbf; --tint:#eaddbf; }
 :root[data-theme="dark"] .thumb-yut { background:#403a2c; --tint:#403a2c; }
+
+/* 직접 그린 교차 낱말 글자판 */
+.thumb-crossword { background:#e4ebdd; --tint:#e4ebdd; }
+:root[data-theme="dark"] .thumb-crossword { background:#2b3d30; --tint:#2b3d30; }

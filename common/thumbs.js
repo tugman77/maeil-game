@@ -5,6 +5,7 @@ const GameThumbs = (() => {
   // 원래 160×120 그림에서 빈 여백만 줄인다. 테두리·회전 카드 둘레에 4단위 여유를 둔다.
   // 목록·오늘의 추천·시작 화면이 같은 범위를 써서 숨겨진 화면에서도 크기가 일정하다.
   const FRAMES = {
+    'crossword': '20 4 120 112',
     'yut': '8 4 144 112',
     'spot-differences': '4 10 152 100',
     'sudoku': '31 11 98 98',
@@ -273,7 +274,18 @@ const GameThumbs = (() => {
     return svg('yut',body);
   }
 
-  const DRAW = { yut, 'spot-differences': spotDifferences, sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go };
+  function crossword() {
+    const rows=['무지개..','..나..','..리본.','...보.','...기.'];
+    let body='<rect x="24" y="8" width="112" height="104" rx="12" fill="#e4ebdd"/>';
+    rows.forEach((row,r)=>[...row].forEach((ch,c)=>{
+      const x=32+c*19,y=17+r*18;
+      if(ch==='.')return;
+      body+=`<rect x="${x}" y="${y}" width="18" height="17" rx="2" fill="${c===2?'#cce3d4':'#fffdf7'}" stroke="#38654c" stroke-width=".8"/><text x="${x+9}" y="${y+13}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e5138">${ch}</text>`;
+    }));
+    return svg('crossword',body);
+  }
+
+  const DRAW = { crossword, yut, 'spot-differences': spotDifferences, sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go };
 
   function render(game) {
     if (DRAW[game.id]) return DRAW[game.id]();
