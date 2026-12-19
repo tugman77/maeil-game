@@ -79,6 +79,7 @@
       <section id="cpu-seat" class="seat cpu-seat" aria-label="컴퓨터 자리">
         <div class="seat-head"><strong id="cpu-score"></strong><span id="cpu-home" class="seat-home"></span></div>
         <div class="seat-throw"><div id="cpu-sticks" class="sticks small" aria-hidden="true"></div><p id="cpu-say" class="cpu-say" aria-live="polite"></p></div>
+        <div class="queue-row"><span class="queue-title">컴퓨터 남은 윷</span><span id="cpu-queue" class="queue"></span></div>
       </section>
       <p id="game-status" class="game-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <div class="table-layout">
@@ -91,7 +92,7 @@
           <button type="button" id="throw-btn" class="throw-area" aria-describedby="throw-info"><span id="sticks" class="sticks" aria-hidden="true"></span><span id="throw-label" class="throw-label">윷 던지기</span></button>
           <p id="throw-result" class="throw-result" aria-hidden="true"></p>
           <p id="throw-info" class="control-label"></p>
-          <div class="queue-row"><span class="queue-title">모아 둔 윷</span><span id="queue" class="queue"></span></div>
+          <div class="queue-row"><span class="queue-title">내 남은 윷</span><span id="queue" class="queue"></span></div>
           <div class="button-pair"><button type="button" id="hint-btn" class="secondary-btn">힌트</button><button type="button" id="undo-btn" class="secondary-btn">되돌리기</button></div>
         </section>
       </div>

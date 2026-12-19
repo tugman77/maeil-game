@@ -48,6 +48,7 @@ test('연출: 던지는 동안 잠금·결과 표시, 말은 한 칸씩 걸은 �
   n=0;while(!b.element('cpu-sticks').className.includes('flying')&&n++<100)b.advance(50);
   assert.notDeepEqual(b.get(GAME).pieces,before);assert.equal(b.get(GAME).turn,1);assert.match(b.element('cpu-say').textContent,/던져요/);
   b.advance(2000);assert.match(b.element('cpu-say').textContent,/컴퓨터: "/);
+  assert.ok(b.element('cpu-queue').children.length>=1,'컴퓨터 남은 윷 표시');
   b.click('undo-btn');assert.equal(b.get(GAME).turn,0);assert.equal(b.element('fx-layer').children.length,0);
 });
 test('내 승리 결과·기록 한번 반영·재시작과 오늘의 도전 동일 초기판',()=>{

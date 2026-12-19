@@ -71,7 +71,10 @@
     $('throw-btn').disabled=!can||!game.rolls;
     $('throw-label').textContent=throwing===0?'던지는 중…':human&&game.rolls?(game.queue.length?'한 번 더 던지기':'윷 던지기'):human?'말을 움직이세요':'컴퓨터 차례';
     $('throw-info').textContent=human?(game.rolls?'윷가락이나 버튼을 누르면 던져요.':'내 말을 누르고, 빛나는 자리를 누르세요.'):'컴퓨터가 윷을 던지고 말을 옮겨요.';
-    $('queue').replaceChildren(...(human?(throwing===0?game.queue.slice(0,-1):game.queue):[]).map(v=>el('span','chip',`${G.NAMES[v]} ${v}칸`)));
+    const chips=t=>{if(game.turn!==t)return [];const q=throwing===t?game.queue.slice(0,-1):game.queue;
+      if(!q.length)return [el('span','chip empty',game.rolls?'던질 차례':'없음')];
+      return q.map((v,i)=>el('span','chip'+(anim&&anim.team===t&&anim.q===i?' using':''),`${G.NAMES[v]} ${v}칸${anim&&anim.team===t&&anim.q===i?' ← 쓰는 중':''}`));};
+    $('queue').replaceChildren(...chips(0));$('cpu-queue').replaceChildren(...chips(1));
     if(!throwingTeam(0)) renderSticks('sticks',0);
     if(!throwingTeam(1)) renderSticks('cpu-sticks',1);
     // 움직일 수 있는 말 묶음과 선택
@@ -81,9 +84,9 @@
     $('board-art').innerHTML=art();
     const pieces=[];
     for(const t of [0,1]) for(const g of groups(t)) {
-      if(anim&&anim.team===t&&anim.from===g.pos)continue;
+      if(anim&&anim.team===t&&anim.from===g.pos&&!anim.preview)continue;
       const text=`${g.idx[0]+1}${g.idx.length>1?'×'+g.idx.length:''}`,name=`${t?'컴퓨터':'내'} ${g.idx[0]+1}번 말 · ${G.positionName(g.pos)}${g.idx.length>1?' · '+g.idx.length+'말 업음':''}`;
-      if(t===1){const d=place(el('span','piece cpu',text),g.pos);d.setAttribute('aria-label',name);pieces.push(d);continue;}
+      if(t===1){const d=place(el('span','piece cpu'+(anim&&anim.team===1&&anim.preview&&anim.from===g.pos?' selected':''),text),g.pos);d.setAttribute('aria-label',name);pieces.push(d);continue;}
       const b=place(button('piece me'+(selected===g.idx[0]?' selected':''),text,name,()=>pick(g.idx[0])),g.pos);
       b.disabled=!can||!reps.includes(g.idx[0]);pieces.push(b);
     }
@@ -98,6 +101,7 @@
       const b=place(button('dest'+(isHint?' hint':'')+(m.to.pos==='done'?' finish':''),m.to.pos==='done'?`${name} 도착`:name,`${name} ${game.queue[m.q]}칸으로 ${G.positionName(m.to.pos)}${m.to.pos==='done'?'':'에'} 이동${branch}${isHint?' (추천)':''}`,()=>moveHuman(m)),m.to.pos==='done'?'done':m.to.pos);
       b.dataset.pos=m.to.pos;dests.push(b);
     }
+    if(anim&&anim.preview){const n=G.NAMES[game.queue[anim.q]],d=place(el('span','dest cpu-dest'+(anim.to==='done'?' finish':''),anim.to==='done'?`${n} 도착`:n),anim.to==='done'?'done':anim.to);dests.push(d);}
     $('dest-layer').replaceChildren(...dests);
     $('hint-btn').disabled=!can||!moves.length;
     $('undo-btn').disabled=paused||!game.history.some(h=>h.turn===0);
@@ -123,7 +127,7 @@
       throwing=null;renderSticks(team?'cpu-sticks':'sticks',team,false);MaeilFx.play(steps>=4?'levelup':'place');
       if(team===1)$('cpu-say').textContent=`컴퓨터: "${name}${ending(name)}!"${extra}`;
       else {$('throw-result').textContent=`${name}!${extra}`;$('throw-result').classList.remove('show');void $('throw-result').offsetWidth;$('throw-result').classList.add('show');}
-      later(D(team?700:450),()=>{busy=false;done();});
+      later(D(team?1400:700),()=>{busy=false;done();});
     });
   }
   // 말 이동: 한 칸씩 걸어가는 모습을 보여 준 뒤 실제로 옮긴다.
@@ -131,11 +135,11 @@
     const team=game.turn,piece=game.pieces[team][m.piece],path=[];
     for(let k=1;k<=game.queue[m.q];k++){const s=G.advance(piece,k,m.route);if(!s)break;path.push(s.pos==='done'?'done':s.pos);if(s.pos==='done')break;}
     const count=piece.pos==='home'?1:game.pieces[team].filter(p=>p.pos===piece.pos).length;
-    busy=true;anim={team,from:piece.pos==='home'?null:piece.pos,index:m.piece};hintMove=null;selected=null;render();
+    busy=true;hintMove=null;selected=null;const from=piece.pos==='home'?null:piece.pos;
+    anim={team,from,index:m.piece,q:m.q,to:m.to.pos,preview:team===1};render();
     const ghost=el('span','piece ghost '+(team?'cpu':'me'),`${m.piece+1}${count>1?'×'+count:''}`);place(ghost,piece.pos==='home'?'home':piece.pos);
-    if(D(200)>0)$('fx-layer').append(ghost);
     const step=i=>{
-      if(i<path.length){place(ghost,path[i]);MaeilFx.play('tap');later(D(240),()=>step(i+1));return;}
+      if(i<path.length){place(ghost,path[i]);MaeilFx.play('tap');later(D(450),()=>step(i+1));return;}
       ghost.remove?.();const before=game.pieces[1-team].filter(p=>p.pos==='home').length;
       G.move(game,m);anim=null;busy=false;
       const caught=game.pieces[1-team].filter(p=>p.pos==='home').length-before;
@@ -143,7 +147,7 @@
       else if(m.to.pos==='done'){MaeilFx.play('success');popup('도착!','arrive','done');}
       done();
     };
-    later(D(150),()=>step(0));
+    later(D(team===1?1300:200),()=>{anim.preview=false;render();if(D(200)>0)$('fx-layer').append(ghost);step(0);});
   }
   function moveHuman(m) {if(!canAct())return;moveAction(m,after);}
   function after() {
@@ -156,11 +160,11 @@
   }
   function schedule() {
     if(!active||paused||finished||busy||game.turn!==1||timers.length)return;
-    later(reduce()?450:D(700),()=>{
+    later(reduce()?450:D(1000),()=>{
       if(!active||paused||finished||game.turn!==1)return;
       if(game.rolls) throwAction(1,after);
       else {const m=G.recommend(game);if(!m){after();return;}
-        $('cpu-say').textContent=`컴퓨터: ${G.NAMES[game.queue[m.q]]}로 ${m.piece+1}번 말을 옮겨요.`;moveAction(m,after);}
+        const catchMe=m.to.pos!=='done'&&game.pieces[0].some(p=>p.pos===m.to.pos);$('cpu-say').textContent=`컴퓨터: ${G.NAMES[game.queue[m.q]]}로 ${m.piece+1}번 말을 ${m.to.pos==='done'?'도착시켜요':'옮겨요'}.${catchMe?' 내 말을 잡으러 가요!':''}`;moveAction(m,after);}
     });
   }
   function pause() {
