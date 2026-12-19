@@ -88,14 +88,15 @@
     $('result-detail').textContent=`힌트 ${game.hints}회 · 오답 확인 ${game.checks}회`;
     $('result-best').textContent=`${best?'새 최고 기록':'내 최고'} · 힌트 ${all[key].hints}회 · 확인 ${all[key].checks}회`;
     $('review-list').replaceChildren(...p.entries.map(e=>{const li=document.createElement('li'),title=document.createElement('strong'),text=document.createElement('span');title.textContent=`${direction(e)} · ${e.answer}`;text.textContent=e.explanation;li.append(title,text);return li;}));
-    $('again-btn').textContent=game.daily?'오늘의 도전 다시':'새 낱말판';screen('result-screen');MaeilFx.celebrate({isBest:best,won:true});$('again-btn').focus();
+    // 해설을 바로 읽을 수 있게 색종이 없이 축하하고, 화면 맨 위에 초점을 둔다.
+    $('again-btn').textContent=game.daily?'오늘의 도전 다시':'새 낱말판';screen('result-screen');MaeilFx.celebrate({won:true});$('result-title').focus({preventScroll:true});
   }
   function showStats(from){
     statsFrom=from;const all=stats();
     $('stats-list').replaceChildren(...[...Object.entries(G.DIFFICULTIES).map(([key,v])=>[key,v.label]),['daily','오늘의 도전']].map(([key,title])=>{
       const li=document.createElement('li'),b=document.createElement('strong'),text=document.createElement('span'),r=all[key];b.textContent=title;
       text.textContent=validRecord(r)?`${r.played}판 완료 · 최고 힌트 ${r.hints}회 · 확인 ${r.checks}회`:'아직 완료한 판이 없어요';li.append(b,text);return li;
-    }));screen('stats-screen');$('stats-close-btn').focus();
+    }));screen('stats-screen');$('stats-title').focus({preventScroll:true});
   }
   M.bindSettingButtons();
   picker=MaeilStart.setup({id:ID,defaultKey:'normal',difficulties:Object.entries(G.DIFFICULTIES).map(([key,v])=>({key,label:v.label,detail:v.detail})),bestText:key=>{const r=stats()[key];return validRecord(r)?`내 최고 · 힌트 ${r.hints}회 · 확인 ${r.checks}회`:'';},onStart:key=>start(G.create(key)),onDaily:startDaily});
@@ -109,7 +110,7 @@
   $('check-btn').addEventListener('click',()=>{if(paused||finished)return;wrong=G.check(game);render();save();message(wrong.length?`입력한 글자 중 ${wrong.length}칸이 달라요. ! 표시를 보고 고쳐 보세요.`:'입력한 글자는 모두 맞아요. 아직 빈칸은 확인하지 않아요.');});
   $('word-form').addEventListener('submit',e=>{e.preventDefault();if(paused||finished)return;const value=$('word-input').value;if(G.writeWord(game,entry,value))afterChange('낱말을 넣었어요. 교차하는 단서와도 맞는지 살펴보세요.');else message(`주어진 글자에 맞게 한글 ${p.entries[entry].answer.length}글자를 넣어 주세요. 같은 입력은 바뀌지 않아요.`);});
   $('stats-btn').addEventListener('click',()=>showStats('start-screen'));$('result-stats-btn').addEventListener('click',()=>showStats('result-screen'));
-  $('stats-close-btn').addEventListener('click',()=>statsFrom==='start-screen'?renderStart():screen(statsFrom));
+  $('stats-close-btn').addEventListener('click',()=>{if(statsFrom==='start-screen')renderStart();else{screen(statsFrom);$('result-title').focus({preventScroll:true});}});
   $('again-btn').addEventListener('click',()=>game.daily?startDaily():start(G.create(game.difficulty)));$('result-home-btn').addEventListener('click',renderStart);
   $('share-btn').addEventListener('click',()=>M.share({title:'가로세로 낱말퍼즐 — 매일게임',text:G.shareText(game),url:M.pageUrl('crossword/')+(game.daily?'#daily':'')}));
   document.addEventListener('keydown',e=>{

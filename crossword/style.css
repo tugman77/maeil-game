@@ -38,6 +38,7 @@ button:disabled { opacity:.5; cursor:default; }
 .direct-entry summary { min-height:44px; padding:10px 0; cursor:pointer; color:var(--primary); }
 #word-form label { display:block; }
 #word-form>div { display:flex; gap:6px; }
+#word-form button { flex-shrink:0; white-space:nowrap; }
 #word-input { width:100%; min-width:0; min-height:48px; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--muted); border-radius:8px; padding:6px; }
 .clues-section { margin-top:20px; }
 .clues-section h2,.review-section h2 { font-size:1.15em; }
