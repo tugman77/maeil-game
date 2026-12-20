@@ -76,28 +76,32 @@
     <div id="play-area">
       <header class="game-header"><button type="button" id="home-btn" class="header-btn">처음으로</button><h1>윷놀이</h1><button type="button" id="pause-btn" class="header-btn">잠깐 쉬기</button></header>
       <p id="game-label" class="game-label"></p>
-      <div class="score-strip"><strong id="my-score"></strong><strong id="cpu-score"></strong></div>
+      <section id="cpu-seat" class="seat cpu-seat" aria-label="컴퓨터 자리">
+        <div class="seat-head"><strong id="cpu-score"></strong><span id="cpu-home" class="seat-home"></span></div>
+        <div class="seat-throw"><div id="cpu-sticks" class="sticks small" aria-hidden="true"></div><p id="cpu-say" class="cpu-say" aria-live="polite"></p></div>
+        <div class="queue-row"><span class="queue-title">컴퓨터 남은 윷</span><span id="cpu-queue" class="queue"></span></div>
+      </section>
       <p id="game-status" class="game-status" role="status" aria-live="polite" aria-atomic="true"></p>
       <div class="table-layout">
-        <div class="board-wrap"><div id="board" class="yut-board" role="img" aria-label="윷판. 아래 말 선택 버튼으로 움직이세요."></div><p class="board-caption">● 나 · ◆ 컴퓨터 · 숫자는 말 번호 · ×는 업은 말 수</p></div>
-        <section class="controls" aria-label="윷놀이 조작">
-          <div id="sticks" class="sticks" aria-hidden="true"></div>
-          <button type="button" id="throw-btn" class="primary-btn">윷 던지기</button>
+        <div class="board-wrap">
+          <div id="board" class="yut-board"><div id="board-art" aria-hidden="true"></div><div id="piece-layer" class="board-layer" role="group" aria-label="판 위의 말"></div><div id="dest-layer" class="board-layer" role="group" aria-label="갈 수 있는 자리"></div><div id="fx-layer" class="board-layer fx-layer" aria-hidden="true"></div></div>
+          <p class="board-caption">내 말(●)을 누르면 갈 수 있는 자리가 노랗게 빛나요. 그 자리를 누르면 이동!</p>
+        </div>
+        <section id="my-seat" class="seat my-seat controls" aria-label="내 자리">
+          <div class="seat-head"><strong id="my-score"></strong></div>
+          <button type="button" id="throw-btn" class="throw-area" aria-describedby="throw-info"><span id="sticks" class="sticks" aria-hidden="true"></span><span id="throw-label" class="throw-label">윷 던지기</span></button>
+          <p id="throw-result" class="throw-result" aria-hidden="true"></p>
           <p id="throw-info" class="control-label"></p>
-          <div id="results" class="choice-row" role="group" aria-label="쓸 윷 결과"></div>
-          <p class="control-label">움직일 내 말</p><div id="pieces" class="choice-row" role="group" aria-label="내 말 선택"></div>
-          <div id="routes" class="choice-row" role="group" aria-label="갈림길 선택"></div>
-          <p id="move-preview" class="move-preview"></p>
-          <button type="button" id="move-btn" class="primary-btn">선택한 말 이동</button>
+          <div class="queue-row"><span class="queue-title">내 남은 윷</span><span id="queue" class="queue"></span></div>
           <div class="button-pair"><button type="button" id="hint-btn" class="secondary-btn">힌트</button><button type="button" id="undo-btn" class="secondary-btn">되돌리기</button></div>
         </section>
       </div>
       <details class="quick-help"><summary>규칙과 최근 진행</summary>
         <p>도 1칸 · 개 2칸 · 걸 3칸 · 윷 4칸 · 모 5칸. 윷·모면 먼저 한 번 더 던진 뒤 모아 둔 결과를 원하는 순서로 써요. 잡으면 한 번 더 던져요.</p>
-        <p>같은 편은 자동으로 업고 함께 움직여요. 모서리·중앙에 멈춘 말은 다음 이동 때 길을 골라요. 지나칠 때는 가던 길을 따릅니다. 출발 칸에 돌아온 뒤 한 칸 더 가야 도착! 빽도·낙은 쓰지 않아요.</p>
+        <p>내 말을 누른 뒤 빛나는 자리를 누르면 움직여요. 갈림길에서는 두 자리가 함께 빛나니 가고 싶은 쪽을 누르세요. 같은 편은 자동으로 업고 함께 움직여요. 모서리·중앙에 멈춘 말은 다음 이동 때 길을 골라요. 지나칠 때는 가던 길을 따릅니다. 출발 칸에 돌아온 뒤 한 칸 더 가야 도착! 빽도·낙은 쓰지 않아요.</p>
         <p>되돌리기는 내 직전 조작 전으로 컴퓨터의 응수와 난수까지 복원해요. Tab·Enter로 모든 버튼을 쓸 수 있어요.</p><ol id="move-log"></ol>
       </details>
-      <div class="in-game-settings"><button type="button" class="option-btn large-text-toggle" aria-pressed="false">큰 글씨</button><button type="button" class="option-btn dark-toggle" aria-pressed="false">어두운 화면</button><button type="button" class="option-btn sound-toggle" aria-pressed="false">소리</button><a href="../guide/yut.html">도움말</a></div>
+      <div class="in-game-settings"><button type="button" class="option-btn large-text-toggle" aria-pressed="false">큰 글씨</button><button type="button" class="option-btn dark-toggle" aria-pressed="false">어두운 화면</button><button type="button" class="option-btn sound-toggle" aria-pressed="false">소리</button><button type="button" id="speed-btn" class="option-btn" aria-pressed="false">빠르게</button><a href="../guide/yut.html">도움말</a></div>
     </div>
     <div id="pause-overlay" class="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden><p id="pause-title" class="pause-title">잠깐 쉬어 가세요</p><button type="button" id="resume-btn" class="primary-btn">계속하기</button></div>
   </main>
