@@ -639,6 +639,17 @@
       "verified_on": "2026-12-19",
       "tests": "node --test tests/*.test.js: 전용 20개 포함 전체 369개 통과. node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 필수 5종 모두 통과. 36개 원본·가로세로 전환 72판의 연속 낱말/교차 글자/연결성/번호 독립 검사, 난이도별 365시드 총 1,095판 풀이·저장 및 365일 도전/글자 보기 재현 확인. 실제 UI 코드로 입력·오답·힌트·200단계 되돌리기·이어하기·완료·원래 날짜 출석·단일 기록·저장 차단·설정 검사. node --check .auto/browser-check.mjs 및 게임/썸네일 JS 문법, git diff --check 통과.",
       "verification_limit": "지시에 따라 Chrome을 실행하지 않았다. 외부 실행용 .auto/browser-check.mjs 휴대폰·PC 총 22단계 작성과 문법 확인 완료, 실제 PC·360px 휴대폰·큰 글씨·어두운 화면은 촬영 대기. 실행기의 외부 촬영과 화면/Claude 검수, push·배포 확인이 후속 단계다. verified와 result complete는 사용자 지정 기능 완성·자동 검사·스크립트 준비 기준이며 배포 완료를 뜻하지 않는다."
+    },
+    {
+      "game": "crossword",
+      "requested_on": "2026-12-20",
+      "trigger": "scheduled_auto",
+      "base_commit": "2226861e48f5803945b45a2be413afd5fed58517",
+      "status": "verified",
+      "verified_on": "2026-12-20",
+      "tests": "node --test tests/*.test.js: 낱말퍼즐 전용 20개 포함 전체 370개 통과(실패·건너뜀 0). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 필수 5종 모두 통과. 36개 원본·가로세로 전환 72판의 연속 낱말/교차 글자/연결성/번호, 난이도별 365시드 총 1,095판 풀이·저장, 365일 오늘의 도전/글자 보기 재현, 실제 UI 입력·힌트·되돌리기·이어하기·완료·출석·단일 기록·설정·손상 저장 검사 통과. node --check .auto/browser-check.mjs 및 git diff --check 통과.",
+      "verification_limit": "지시에 따라 Chrome을 실행하지 않았다. 외부 촬영용 .auto/browser-check.mjs 23단계 작성·보강 및 문법 확인 완료. 이전 화면 검수 후 보완된 결과/기록 제목 초점·색종이 생략·큰 글씨 넣기 버튼은 재촬영 대기. 실행기가 PC·360px 휴대폰·어두운 화면·실제 큰 글씨를 촬영하고 화면/Claude 검수 및 push·배포 확인을 수행한다. verified와 result complete는 기능 완성·필수 검사 통과·촬영 스크립트 준비 기준이며 배포 완료를 뜻하지 않는다.",
+      "note": "전날 구현과 .auto/prev-result.json을 읽고 crossword 한 게임만 이어서 완성 확인했다. 12묶음 생활 낱말·3/5낱말 교차판·큰 글자 선택·힌트·오답 확인·200단계 되돌리기·이어하기·기록·해설·한국 날짜별 오늘의 도전과 이전 화면 보완을 보존했다. 23단계 외부 조작 촬영 스크립트에 오늘 날짜 일치 및 일반/도전 기록 분리 검사를 보강했다. games.json과 도움말 생성기의 중간 배치, 공통 연결 유지. 다른 게임·스도쿠 생성기·createSeededRandom·기존 기록 형식 변경 없음. 오늘 run이 없어 추가했으며 completed 추가·커밋·push 없음. result complete·촬영 대기."
     }
   ],
   "queue_changes": [
