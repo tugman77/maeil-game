@@ -5,6 +5,7 @@ const GameThumbs = (() => {
   // 원래 160×120 그림에서 빈 여백만 줄인다. 테두리·회전 카드 둘레에 4단위 여유를 둔다.
   // 목록·오늘의 추천·시작 화면이 같은 범위를 써서 숨겨진 화면에서도 크기가 일정하다.
   const FRAMES = {
+    'match-three': '20 4 120 112',
     'crossword': '20 4 120 112',
     'yut': '8 4 144 112',
     'spot-differences': '4 10 152 100',
@@ -285,7 +286,17 @@ const GameThumbs = (() => {
     return svg('crossword',body);
   }
 
-  const DRAW = { crossword, yut, 'spot-differences': spotDifferences, sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go };
+  function matchThree() {
+    let body='<rect x="22" y="6" width="116" height="108" rx="16" fill="#d6e6e3"/>';
+    const colors=['#b73148','#1767b0','#197448','#7947a3'];
+    const shapes=['<path d="M12 1 23 12 12 23 1 12Z"/>','<circle cx="12" cy="12" r="10"/>','<path d="M12 2 23 22H1Z"/>','<rect x="2" y="2" width="20" height="20" rx="2"/>'];
+    const kinds=[1,2,0,3,0,1,0,2,3,0,0,0];
+    kinds.forEach((k,i)=>{body+=`<g transform="translate(${28+i%4*27},${15+Math.floor(i/4)*31})"><rect x="-1" y="-2" width="26" height="28" rx="5" fill="#fffdf7"/><g fill="${colors[k]}" stroke="#17362e" stroke-width="1">${shapes[k]}</g><path d="m8 8 3-3" stroke="white" stroke-width="2" stroke-linecap="round"/></g>`;});
+    body+='<path d="M39 107h28m-6-5 6 5-6 5" fill="none" stroke="#17362e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    return svg('match-three',body);
+  }
+
+  const DRAW = { 'match-three': matchThree, crossword, yut, 'spot-differences': spotDifferences, sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go };
 
   function render(game) {
     if (DRAW[game.id]) return DRAW[game.id]();

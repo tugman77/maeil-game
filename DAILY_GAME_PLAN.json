@@ -671,11 +671,14 @@
     },
     {
       "game": "match-three",
-      "status": "in_progress",
+      "status": "verified",
       "requested_on": "2026-12-21",
       "trigger": "scheduled_auto",
       "base_commit": "6dfbea697f66e77657a15a46549834c637bd658d",
-      "note": "예약 제작(com.aios.maeil-game-auto) 시작. 다섯 게임 미션 4/5."
+      "note": "오늘 대상 match-three만 구현. 원본 모양 보석 4/5/6종·6×6 이웃 교환·동시 제거/연쇄/낙하/보충·600/1,000/1,500점 목표, 무제한 시간/수, 힌트·최근 200수 및 보충/재배치 난수 되돌리기·이어하기·쉬기·기록·공유·한국 날짜별 고정 판과 보충 순서의 오늘의 도전 완료. 막힘은 보석 보존 섞기 200회 후 새 보석 교체, 점수/수 유지. 공통 시작·설정·썸네일·도움말·소개·sw 연결, 목록과 가이드 생성기는 윷놀이 다음 위쪽. 기존 게임·기록 형식·스도쿠 생성기·createSeededRandom 보존. completed 추가·커밋·push 없음. result complete·촬영 대기.",
+      "verified_on": "2026-12-21",
+      "tests": "node --test tests/*.test.js 전체 394개 통과(전용 규칙 14개·UI 10개 포함, 실패·건너뜀 0). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 필수 5종 통과. 난이도별 365시드 총 1,095판 완료·독립 안정성/합법 교환·저장/이어하기, 365일 도전 초기/보충 재현, 300판 독립 제거 비교, 연쇄 점수·낙하·막힘/재배치·난수 되돌리기·실제 UI 완료/단일 기록/기록 분리/원래 날짜 출석/저장 차단 검증. browser-check.mjs 및 게임/썸네일/sw JS 문법, Python 생성기 문법, git diff --check 통과.",
+      "verification_limit": "지시에 따라 Chrome을 실행하지 않았다. 외부 실행용 .auto/browser-check.mjs 휴대폰 360×740 터치·PC 1280×800 총 19단계 조작/촬영 및 콘솔 오류·가로 넘침·44px 터치 검사 작성, node --check 통과. 실제 사진은 촬영 대기이며 실행기의 화면·Claude 검수와 push·배포 확인이 후속 단계다. verified 및 result complete는 기능 완성·필수 검사 통과·촬영 스크립트 준비 기준이며 배포 완료를 뜻하지 않는다."
     }
   ],
   "queue_changes": [

@@ -227,3 +227,7 @@
 /* 직접 그린 교차 낱말 글자판 */
 .thumb-crossword { background:#e4ebdd; --tint:#e4ebdd; }
 :root[data-theme="dark"] .thumb-crossword { background:#2b3d30; --tint:#2b3d30; }
+
+/* 직접 그린 모양 보석 */
+.thumb-match-three { background:#d6e6e3; --tint:#d6e6e3; }
+:root[data-theme="dark"] .thumb-match-three { background:#29453f; --tint:#29453f; }
