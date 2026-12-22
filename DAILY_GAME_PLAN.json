@@ -679,6 +679,17 @@
       "verified_on": "2026-12-21",
       "tests": "node --test tests/*.test.js 전체 394개 통과(전용 규칙 14개·UI 10개 포함, 실패·건너뜀 0). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 필수 5종 통과. 난이도별 365시드 총 1,095판 완료·독립 안정성/합법 교환·저장/이어하기, 365일 도전 초기/보충 재현, 300판 독립 제거 비교, 연쇄 점수·낙하·막힘/재배치·난수 되돌리기·실제 UI 완료/단일 기록/기록 분리/원래 날짜 출석/저장 차단 검증. browser-check.mjs 및 게임/썸네일/sw JS 문법, Python 생성기 문법, git diff --check 통과.",
       "verification_limit": "지시에 따라 Chrome을 실행하지 않았다. 외부 실행용 .auto/browser-check.mjs 휴대폰 360×740 터치·PC 1280×800 총 19단계 조작/촬영 및 콘솔 오류·가로 넘침·44px 터치 검사 작성, node --check 통과. 실제 사진은 촬영 대기이며 실행기의 화면·Claude 검수와 push·배포 확인이 후속 단계다. verified 및 result complete는 기능 완성·필수 검사 통과·촬영 스크립트 준비 기준이며 배포 완료를 뜻하지 않는다."
+    },
+    {
+      "game": "match-three",
+      "requested_on": "2026-12-22",
+      "trigger": "scheduled_auto",
+      "base_commit": "8e7b83d0f75f18abf1c4b9237497745c67f823d8",
+      "status": "verified",
+      "verified_on": "2026-12-22",
+      "tests": "node --test tests/*.test.js 전체 394개 통과(전용 규칙 14개·UI 10개 포함, 실패·건너뜀 0). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 필수 5종 모두 통과. 난이도별 365시드 총 1,095판 완료·독립 안정성/합법 교환·저장/이어하기, 365일 도전 초기/보충 재현, 300판 독립 제거 비교, 연쇄/낙하/막힘/재배치·난수 되돌리기·실제 UI 완료/단일 기록/기록 분리/원래 날짜 출석/저장 차단 검사 통과. node --check .auto/browser-check.mjs 및 게임/썸네일/sw JS 문법, Python 생성기 문법, git diff --check 통과.",
+      "verification_limit": "지시에 따라 Chrome을 실행하지 않았다. 외부 실행용 .auto/browser-check.mjs는 휴대폰 360×740 터치·PC 1280×800 총 21단계 조작/촬영·콘솔 오류·가로 넘침·44px 터치 검사와 문법 확인을 완료했다. 전날 보완한 폰트/유한 애니메이션 종료 대기를 유지하고 실제 큰 글씨 플레이·시작·새로고침 후 이어하기를 별도 촬영 단계로 분리했다. 사진은 촬영 대기이며 실행기의 외부 촬영·화면/Claude 검수·push·배포 확인이 후속 단계다. 외부 shot.mjs의 fontSize 방식은 수정하지 않았으며 실제 큰 글씨 설정은 로컬 조작 스크립트로 검증한다. verified와 result complete는 기능 완성·필수 검사 통과·촬영 스크립트 준비 기준이며 배포 완료를 뜻하지 않는다.",
+      "note": "전날 구현과 .auto/prev-result.json을 먼저 읽고 match-three 한 게임만 이어서 완성 확인했다. 6×6 이웃 교환·원본 모양 보석·연쇄/낙하/보충·막힘 자동 재배치·힌트·최근 200수/난수 되돌리기·이어하기·기록·오늘의 고정 판/보충 순서 및 공통 연결을 보존했다. 전날 미완료 사유는 촬영 전환 시점/실제 큰 글씨 확인과 커밋 제한이며 게임 기능 결함은 보고되지 않았다. 촬영 스크립트를 21단계로 보강하고 전체 검사를 재통과했다. games.json과 tools/make_guides.py GAMES의 윷놀이 다음 위쪽 배치 유지. 기존 게임·스도쿠 생성기·createSeededRandom·기존 기록 형식 변경 없음. 오늘 run이 없어 추가했으며 completed 추가·커밋·push 없음. result complete·촬영 대기."
     }
   ],
   "queue_changes": [
