@@ -5,6 +5,7 @@ const GameThumbs = (() => {
   // 원래 160×120 그림에서 빈 여백만 줄인다. 테두리·회전 카드 둘레에 4단위 여유를 둔다.
   // 목록·오늘의 추천·시작 화면이 같은 범위를 써서 숨겨진 화면에서도 크기가 일정하다.
   const FRAMES = {
+    'bubble-shooter': '18 3 124 114',
     'match-three': '20 4 120 112',
     'crossword': '20 4 120 112',
     'yut': '8 4 144 112',
@@ -296,7 +297,17 @@ const GameThumbs = (() => {
     return svg('match-three',body);
   }
 
-  const DRAW = { 'match-three': matchThree, crossword, yut, 'spot-differences': spotDifferences, sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go };
+  // 버블 슈터를 위해 직접 그린 공과 발사대·조준선.
+  function bubbleShooter() {
+    let body='<rect x="20" y="5" width="120" height="110" rx="16" fill="#e5eddf"/>';
+    const colors=['#b52e48','#1760a5','#24693e','#77429a'];
+    const marks=['<circle r="3"/>','<path d="M-5 0H5M0-5V5" fill="none" stroke="white" stroke-width="2"/>','<path d="M0-5 5 4H-5Z"/>','<rect x="-4" y="-4" width="8" height="8"/>'];
+    [0,1,1,2,3,0,1,2,2,3,0].forEach((k,i)=>{const r=i<6?0:1,c=i<6?i:i-6;body+=`<g transform="translate(${30+c*20+r*10},${22+r*18})"><circle r="10" fill="${colors[k]}" stroke="white"/><g fill="white">${marks[k]}</g></g>`;});
+    body+='<path d="M80 96 104 60" stroke="#20523f" stroke-width="3" stroke-dasharray="4 4"/><path d="M68 109 80 87 92 109Z" fill="#20523f"/><circle cx="80" cy="94" r="11" fill="#24693e" stroke="white" stroke-width="2"/><path d="m80 88 6 10H74Z" fill="white"/>';
+    return svg('bubble-shooter',body);
+  }
+
+  const DRAW = { 'bubble-shooter': bubbleShooter, 'match-three': matchThree, crossword, yut, 'spot-differences': spotDifferences, sudoku, 2048: game2048, memory, minesweeper, blocks, snake, omok, bricks, runner, reversi, sichuan, 'number-baseball': numberBaseball, freecell, klondike, 'initial-quiz': initialQuiz, 'proverb-quiz': proverbQuiz, 'word-search': wordSearch, nonogram, janggi, go };
 
   function render(game) {
     if (DRAW[game.id]) return DRAW[game.id]();

@@ -231,3 +231,6 @@
 /* 직접 그린 모양 보석 */
 .thumb-match-three { background:#d6e6e3; --tint:#d6e6e3; }
 :root[data-theme="dark"] .thumb-match-three { background:#29453f; --tint:#29453f; }
+
+.thumb-bubble-shooter { background:#e1edde; }
+:root[data-theme="dark"] .thumb-bubble-shooter { background:#294537; }
