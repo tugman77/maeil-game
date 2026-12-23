@@ -30,6 +30,7 @@
 .quick-help summary { min-height:44px; display:list-item; align-content:center; cursor:pointer; font-weight:600; padding:8px 0; }
 .in-game-settings { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
 .in-game-settings button,.in-game-settings a { min-height:44px; min-width:44px; padding:8px 10px; display:inline-flex; align-items:center; justify-content:center; font-size:1em; }
+.in-game-settings a { color:var(--primary); text-underline-offset:3px; }
 .storage-note { padding:10px; border:2px solid var(--primary); border-radius:10px; line-height:1.5; }
 .result-note { text-align:center; line-height:1.6; }
 .stats-screen { max-width:560px; margin:auto; align-items:stretch; }
