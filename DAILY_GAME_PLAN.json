@@ -716,6 +716,14 @@
       "trigger": "scheduled_auto",
       "base_commit": "80db80ec6d618a5443a45c9db530c15be812f8a0",
       "note": "예약 제작(com.aios.maeil-game-auto) 시작. 다섯 게임 미션 5/5."
+    },
+    {
+      "game": "bubble-shooter",
+      "status": "in_progress",
+      "requested_on": "2026-12-24",
+      "trigger": "scheduled_auto",
+      "base_commit": "04161e64a3963e2f480b2724f270e8dde003bd6a",
+      "note": "예약 제작(com.aios.maeil-game-auto) 이어서. 다섯 게임 미션 5/5."
     }
   ],
   "queue_changes": [
