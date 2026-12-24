@@ -719,6 +719,17 @@
       "verified_on": "2026-12-23",
       "tests": "node --test tests/*.test.js 전체 418개 통과(버블 슈터 전용 규칙 14개·실제 UI 10개 포함, 실패·건너뜀 0). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 필수 5종 모두 통과. 난이도별 365시드 총 1,095판 완료·저장 왕복·공 수/점수 보존, 독립 행열 이웃식 및 300판 제거/낙하 비교, 365일 초기 판/12발 이후 공·난수 재현, 직선/벽 반사/첫 충돌 경로, 200발 히스토리·힌트/난수 되돌리기·패배 복구·이어하기·단일 기록/출석/설정/저장 차단 검사. browser-check.mjs 및 게임/썸네일/sw JS 문법, Python 생성기 문법, 난이도 목록 순서·페이지 연결·git diff --check 통과.",
       "verification_limit": "지시에 따라 Chrome을 실행하지 않았다. 외부 실행용 .auto/browser-check.mjs는 휴대폰 360×740 터치·PC 1280×800 총 21단계 조작/촬영, 실제 큰 글씨·어두운 화면, 콘솔 오류·가로 넘침·44px 터치 검사 작성과 node --check를 완료했다. 사진은 촬영 대기이며 실행기의 외부 촬영·화면/Claude 검수·push·배포 확인이 후속 단계다. verified와 result complete는 기능 완성·필수 검사 통과·촬영 스크립트 준비 기준이며 배포 완료를 뜻하지 않는다."
+    },
+    {
+      "game": "bubble-shooter",
+      "requested_on": "2026-12-24",
+      "trigger": "scheduled_auto",
+      "base_commit": "04161e64a3963e2f480b2724f270e8dde003bd6a",
+      "status": "verified",
+      "verified_on": "2026-12-24",
+      "tests": "node --test tests/*.test.js 전체 418개 통과(버블 슈터 전용 규칙 14개·UI 10개 포함, 실패·건너뜀 0). node tests/common.test.js, node tests/games.test.js, node sudoku/tests/game.test.js, node sudoku/tests/generator.test.js, node sudoku/tests/storage.test.js 별도 필수 5종 모두 통과. 난이도별 365시드 총 1,095판 완료·저장 왕복·공 수/점수 보존, 300판 독립 제거/낙하 비교, 365일 도전 초기 판/이후 공·난수 재현, 반사 조준선·힌트·200발 난수 되돌리기·패배 복구·이어하기·단일 기록·원래 날짜 출석·설정·저장 차단 검사 포함. node .auto/verify-browser-setup.cjs에서 기존 pagehide 덮어쓰기 재현 및 실제 준비 함수의 5시드 복원·UI 마지막 발사·완료 결과·단일 기록 통과(DOM 대역). node --check .auto/browser-check.mjs 및 버블 슈터 JS 문법, git diff --check 통과.",
+      "verification_limit": "지시에 따라 Chrome은 실행하지 않았다. 전날 보완한 pagehide 저장 순서와 도움말 대비를 유지했다. 외부 실행용 .auto/browser-check.mjs는 휴대폰 360×740 터치·PC 1280×800 총 21단계 조작/촬영, 큰 글씨·어두운 화면·콘솔 오류·가로 넘침·44px 터치 검사와 실패 시 종료 코드 1을 포함한다. 마지막 준비 판 유효성·PC 방향키 실제 변화·서버 오류 처리·탐색 제한 시간을 보강하고 node --check를 통과했다. 사진은 촬영 대기이며 외부 실행기의 화면/Claude 검수·커밋·push·배포 확인이 후속 단계다. verified와 result complete는 기능 완성·필수 검사 통과·촬영 스크립트 준비 기준이며 배포 완료를 뜻하지 않는다.",
+      "note": "전날 남은 구현과 .auto/prev-result.json을 먼저 읽고 bubble-shooter 한 게임만 이어서 완성 확인했다. 원본 무늬 공·같은 무늬 3개 제거/낙하·벽 반사 조준선·큰 발사 버튼·시간 제한 없음·힌트·최근 200발/난수 되돌리기·패배 복구·이어하기·기록·오늘의 도전·공통 연결을 보존했다. 전날 미완료 사유는 보완 후 외부 촬영 및 커밋 미수행이었으며 기능 결함은 보고되지 않았다. 오늘 전체 검사와 보완된 완료 준비 흐름 검사를 재통과했다. games.json과 tools/make_guides.py GAMES의 보석 맞추기 다음 위쪽 배치 유지. 다른 게임·기존 기록 형식·스도쿠 생성기·createSeededRandom 변경 없음. 오늘 run이 없어 추가했으며 completed 추가·커밋·push 없음. result complete·촬영 대기."
     }
   ],
   "queue_changes": [
