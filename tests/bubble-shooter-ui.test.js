@@ -43,6 +43,21 @@ test('잘못된 진행/기록 무시·새 난이도·설정·시작 화면 기�
 test('키보드 조준 경계·Ctrl Z·Escape 쉬기·Enter/Space는 버튼 기본 조작',()=>{
   const b=browser();b.click('start-btn');const initial=b.get(GAME);for(let n=0;n<40;n++)b.key('ArrowLeft');assert.match(b.element('angle-info').textContent,/72도/);b.key('Enter');assert.deepEqual(b.get(GAME),initial);move(b);b.document.fire('keydown',{key:'z',ctrlKey:true});assert.deepEqual(b.get(GAME),initial);b.key('Escape');assert.equal(b.element('pause-overlay').hidden,false);b.key('Escape');assert.equal(b.element('pause-overlay').hidden,true);
 });
+test('PC 정수 마우스 좌표의 23도 조준·발사 뒤 양쪽 방향키·되돌리기',()=>{
+  const b=browser();b.click('start-btn');
+  // Chrome PC 촬영에서 24도용 클릭 좌표가 정수화되어 23도가 된 사례.
+  const rad=24*Math.PI/180;
+  b.element('board').fire('click',{clientX:Math.floor(144+Math.sin(rad)*80),clientY:Math.floor(460-Math.cos(rad)*80)});
+  assert.equal(b.element('angle-info').textContent,'오른쪽 23도');
+  b.click('fire-btn');const fired=b.get(GAME);
+  assert.equal(fired.moves,1);b.key('ArrowLeft');
+  assert.equal(b.element('angle-info').textContent,'오른쪽 20도');
+  assert.deepEqual(b.get(GAME),fired);b.key('ArrowRight');
+  assert.equal(b.element('angle-info').textContent,'오른쪽 23도');
+  assert.deepEqual(b.get(GAME),fired);
+  move(b);assert.equal(b.get(GAME).moves,2);
+  b.document.fire('keydown',{key:'z',ctrlKey:true});assert.deepEqual(b.get(GAME),fired);
+});
 test('저장 차단에도 판 진행·완료와 제한 안내',()=>{
   const seed=G.create('easy',{seed:'blocked'}),b=browser({blockedStorage:true,beforeUI:`BubbleShooter.create = () => (${JSON.stringify(seed)});`});b.click('start-btn');assert.equal(b.element('storage-note').hidden,false);
   const s=JSON.parse(JSON.stringify(seed));for(let k=0;k<200&&G.outcome(s)==='playing';k++){const h=move(b,s);G.shoot(s,h.angle);}assert.equal(b.element('result-screen').hidden,false);assert.match(b.element('result-note').textContent,/저장이 막혀/);
