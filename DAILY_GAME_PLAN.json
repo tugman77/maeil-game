@@ -211,6 +211,15 @@
       "url": "https://tugman77.github.io/maeil-game/match-three/",
       "deployment_run": 50931709160,
       "trigger": "scheduled_auto"
+    },
+    {
+      "id": "bubble-shooter",
+      "name": "버블 슈터",
+      "completed_on": "2026-12-25",
+      "status": "published",
+      "commit": "83e084ca1d57241123ca29d913110645fd527159",
+      "url": "https://tugman77.github.io/maeil-game/bubble-shooter/",
+      "trigger": "scheduled_auto_reconcile"
     }
   ],
   "backlog": [
@@ -245,7 +254,7 @@
     {
       "id": "bubble-shooter",
       "name": "버블 슈터",
-      "status": "pending",
+      "status": "completed",
       "note": "조준선·큰 발사 영역·시간 제한 없는 모드를 제공한다. 같은 날짜에는 초기 판과 이후 공의 등장 순서가 같다.",
       "scheduled": "final_mission"
     },
